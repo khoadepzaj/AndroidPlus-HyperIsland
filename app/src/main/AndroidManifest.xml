@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android+ modification: adapted from HyperBridge, 2026. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Island content sources (issue #273): other apps must hold this to drive a micro-widget. -->
+    <permission
+        android:name="com.androidplus.hyperisland.permission.UPDATE_SOURCE"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.androidplus.hyperisland.permission.UPDATE_SOURCE" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="PackageVisibilityPolicy,QueryAllPackagesPermission" />
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <queries>
+        <intent>
+            <action android:name="android.net.VpnService" />
+        </intent>
+        <intent>
+            <action android:name="android.appwidget.action.APPWIDGET_PICK" />
+        </intent>
+
+        <intent>
+            <action android:name="com.d4viddf.hyperbridge.THEME_PROVIDER" />
+        </intent>
+
+        <package android:name="com.miui.screenrecorder" />
+        <package android:name="com.android.updater" />
+
+        <intent>
+            <action android:name="com.aios.osbot.action.APP_TOOL_PROVIDER" />
+        </intent>
+    </queries>
+
+    <application
+        android:directBootAware="true"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.HyperBridge">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.HyperBridge">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".receiver.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.USER_UNLOCKED" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.USER_SWITCHED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receiver.PackageChangeReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".service.NotificationReaderService"
+            android:label="HyperBridge Listener"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".service.WidgetOverlayService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <activity
+            android:name=".service.IslandTapActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <activity
+            android:name=".ui.screens.theme.ThemeInstallerActivity"
+            android:exported="true"
+            android:theme="@style/Theme.HyperBridge.Transparent"
+            android:excludeFromRecents="true">
+
+            <intent-filter>
+                <action android:name="com.d4viddf.hyperbridge.APPLY_THEME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+
+                <data android:pathPattern=".*\\.hwidget" />
+                <data android:pathPattern=".*\\.htrans" />
+                <data android:pathPattern=".*\\.htheme" />
+                <data android:pathPattern=".*\\.hbr" />
+                <data android:pathPattern=".*\\.hscheme" />
+
+                <data android:pathSuffix=".hwidget" />
+                <data android:pathSuffix=".htrans" />
+                <data android:pathSuffix=".htheme" />
+                <data android:pathSuffix=".hbr" />
+                <data android:pathSuffix=".hscheme" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+
+                <data android:pathPattern=".*\\.hwidget" />
+                <data android:pathPattern=".*\\.htrans" />
+                <data android:pathPattern=".*\\.htheme" />
+                <data android:pathPattern=".*\\.hbr" />
+                <data android:pathPattern=".*\\.hscheme" />
+
+                <data android:pathSuffix=".hwidget" />
+                <data android:pathSuffix=".htrans" />
+                <data android:pathSuffix=".htheme" />
+                <data android:pathSuffix=".hbr" />
+                <data android:pathSuffix=".hscheme" />
+            </intent-filter>
+        </activity>
+
+
+        <receiver
+            android:name=".receiver.IslandActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.ScreenRecordingActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.VpnActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.SmartActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.ListenerReconnectReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.WidgetActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receiver.UpdateSourceReceiver"
+            android:exported="true"
+            android:permission="com.androidplus.hyperisland.permission.UPDATE_SOURCE">
+            <intent-filter>
+                <action android:name="com.androidplus.hyperisland.action.UPDATE_SOURCE" />
+            </intent-filter>
+        </receiver>
+
+        <activity android:name=".service.InlineReplyActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@style/Theme.HyperBridge" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+
+</manifest>

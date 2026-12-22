@@ -1,0 +1,14 @@
+Android+ HyperIsland
+Development fork, 2026.
+
+Derived from HyperBridge by D4vidDf and contributors:
+https://github.com/D4vidDf/HyperBridge
+Upstream commit 91e3250a1bbace34640f53a324cb4e7a22751124.
+Licensed under Apache License 2.0 (see LICENSE).
+
+Includes the HyperIsland ToolKit dependency by D4vidDf, Apache License 2.0.
+https://github.com/D4vidDf/HyperIsland-ToolKit
+
+Modified files are marked as Android+ modifications. Original copyright notices
+and third-party licenses remain applicable. No affiliation with upstream,
+HyperFlow, Xiaomi, or any bank is claimed.

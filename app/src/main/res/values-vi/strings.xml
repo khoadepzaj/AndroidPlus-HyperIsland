@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android+ HyperIsland</string>
+    <string name="flow_reply">Trả lời</string>
+    <string name="flow_message">Tin nhắn</string>
+    <string name="flow_send">Gửi</string>
+    <string name="flow_reply_expired">Thông báo gốc đã hết hạn</string>
+    <string name="cancel">Hủy</string>
+    <string name="design">Studio</string>
+    <string name="tab_active">Hoạt động</string>
+    <string name="tab_library">Ứng dụng</string>
+    <string name="settings">Cài đặt</string>
+    <string name="flow_test_island">Kiểm tra Island gốc</string>
+</resources>
