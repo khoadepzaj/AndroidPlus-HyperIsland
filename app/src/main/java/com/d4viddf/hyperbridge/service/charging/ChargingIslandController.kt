@@ -298,6 +298,7 @@ class ChargingIslandController(
     }
 
     private suspend fun postLockscreenIsland(state: ChargingState) {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val data = translator.translate(
             state = state,
             config = preferences.getGlobalConfigSync(),

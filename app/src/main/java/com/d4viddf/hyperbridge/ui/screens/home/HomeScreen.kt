@@ -85,7 +85,7 @@ private enum class DesignRoute {
 }
 
 @Composable
-fun HomeScreen(
+internal fun LegacyHomeScreen(
     viewModel: AppListViewModel = viewModel(),
     onSettingsClick: () -> Unit,
     onScreenRecordingConfigClick: () -> Unit = {},
