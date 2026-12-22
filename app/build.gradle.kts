@@ -9,6 +9,7 @@ plugins {
 android {
     namespace = "com.d4viddf.hyperbridge"
     compileSdk = 37
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.androidplus.hyperisland"
