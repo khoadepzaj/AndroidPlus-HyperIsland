@@ -34,6 +34,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.d4viddf.hyperbridge.data.AppPreferences
 import com.d4viddf.hyperbridge.service.lab.LabMode
 import com.d4viddf.hyperbridge.service.lab.NativeEngineLab
@@ -140,10 +143,13 @@ fun HomeScreen(
     val charging by prefs.chargingIslandEnabledFlow.collectAsState(initial = false)
     val scope = rememberCoroutineScope()
     val lab by NativeEngineLab.status.collectAsState()
-    val hw by produceState(HardwareStatus(), context) {
-        while (true) {
-            value = withContext(Dispatchers.IO) { runCatching { readStatus(context) }.getOrDefault(HardwareStatus()) }
-            delay(3000)
+    val owner = LocalLifecycleOwner.current
+    val hw by produceState(HardwareStatus(), context, owner) {
+        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = withContext(Dispatchers.IO) { runCatching { readStatus(context) }.getOrDefault(HardwareStatus()) }
+                delay(3000)
+            }
         }
     }
     fun openSettings(action: String, packageExtra: Boolean = false) {
@@ -199,8 +205,7 @@ fun HomeScreen(
                         StatusRow("Đọc thông báo", hw.listener) { openSettings(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS) }
                         HorizontalDivider(color = Edge)
                         StatusRow("Live Updates", hw.promoted) {
-                            if (Build.VERSION.SDK_INT >= 36) openSettings(Settings.ACTION_MANAGE_APP_PROMOTED_NOTIFICATIONS, true)
-                            else openSettings(Settings.ACTION_APP_NOTIFICATION_SETTINGS, true)
+                            openSettings(Settings.ACTION_APP_NOTIFICATION_SETTINGS, true)
                         }
                         HorizontalDivider(color = Edge)
                         StatusRow("Xiaomi Focus", hw.focus) { openSettings(Settings.ACTION_APP_NOTIFICATION_SETTINGS, true) }
